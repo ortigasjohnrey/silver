@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Silver CNN-BiLSTM Live Simulation</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+<!-- Animated Background -->
+<div class="animated-background">
+  <svg class="wave-grid" viewBox="0 0 1200 800" preserveAspectRatio="none">
+    <defs>
+      <filter id="blur">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2" />
+      </filter>
+    </defs>
+    <!-- Wave lines -->
+    <g class="waves">
+      <path class="wave wave-1" d="M0,200 Q300,150 600,200 T1200,200" />
+      <path class="wave wave-2" d="M0,300 Q300,250 600,300 T1200,300" />
+      <path class="wave wave-3" d="M0,400 Q300,350 600,400 T1200,400" />
+      <path class="wave wave-4" d="M0,500 Q300,450 600,500 T1200,500" />
+      <path class="wave wave-5" d="M0,600 Q300,550 600,600 T1200,600" />
+    </g>
+  </svg>
+  
+  <!-- Glow blobs -->
+  <div class="glow-blob blob-1"></div>
+  <div class="glow-blob blob-2"></div>
+  <div class="glow-blob blob-3"></div>
+  
+  <!-- Shimmer overlay -->
+  <div class="shimmer"></div>
+</div>
+
+<header class="hero">
+  <h1>Silver CNN-BiLSTM Live Simulation Dashboard</h1>
+</header>
+
+<main class="layout">
+  <section class="card controls">
+    <label for="startDate">Starting Date</label>
+    <input id="startDate" type="date" value="{{ sim_start }}" min="{{ sim_start }}" max="{{ sim_end }}">
+
+    <button id="startBtn" type="button">Load Simulation</button>
+    <button id="nextBtn" type="button" disabled>Next Day Predict</button>
+    <button id="resetBtn" class="secondary" type="button" disabled>Reset</button>
+    <button id="downloadBtn" class="secondary" type="button" disabled>Download Log</button>
+
+    <div id="message" class="alert neutral"></div>
+  </section>
+
+  <section class="card dashboard">
+    <div class="metrics">
+      <div class="metric"><span>Anchor Date</span><strong id="mAnchor">—</strong></div>
+      <div class="metric"><span>Forecast Date</span><strong id="mDate">—</strong></div>
+      <div class="metric"><span>Predicted</span><strong id="mPred">—</strong></div>
+      <div class="metric"><span>Actual</span><strong id="mActual">—</strong></div>
+      <div class="metric"><span>Error</span><strong id="mErr">—</strong></div>
+      <div class="metric"><span>RMSE</span><strong id="mRmse">—</strong></div>
+      <div class="metric"><span>R²</span><strong id="mR2">—</strong></div>
+    </div>
+
+    <div class="chart-wrap">
+      <canvas id="chart" width="1100" height="520"></canvas>
+    </div>
+  </section>
+
+  <section class="card log-card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Anchor Date</th>
+            <th>Forecast Date</th>
+            <th>Predicted Price</th>
+            <th>Actual Price</th>
+            <th>Abs. Error</th>
+          </tr>
+        </thead>
+        <tbody id="logBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

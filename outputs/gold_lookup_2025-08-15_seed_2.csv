@@ -1,0 +1,2 @@
+anchor_date,forecast_date,predicted_return,actual_return,predicted_price,actual_price,absolute_error,squared_error
+2025-08-14,2025-08-15,-0.00038148035,-0.004596889671909531,38.05447782897949,37.89400100708008,0.16047682189941526,0.025752810366936645
